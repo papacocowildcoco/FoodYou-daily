@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FoodYou daily – Prototyp</title>
+<style>
+:root{font-family:Inter,system-ui,Segoe UI,sans-serif;color:#202522;background:#f4f6f3}*{box-sizing:border-box}body{margin:0}.app{max-width:1120px;margin:auto;padding:28px 20px 60px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:24px}.brand{font-weight:800;font-size:23px;letter-spacing:-.7px}.brand span{color:#4b8b68}.sub{color:#758078;font-size:13px;margin-top:4px}.pill{border:1px solid #dce3dc;border-radius:99px;padding:8px 13px;background:white;color:#647067;font-size:12px}.layout{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(270px,.85fr);gap:18px}.panel{background:#fff;border:1px solid #e5eae5;border-radius:18px;padding:20px;box-shadow:0 3px 14px #253b2910}.heading{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.heading h2{font-size:17px;margin:0}.muted{color:#859087;font-size:12px}.switch{display:flex;background:#f0f3f0;padding:4px;border-radius:12px;gap:3px}.switch button,.meal button{border:0;background:transparent;padding:9px 14px;border-radius:9px;color:#657168;font-weight:650;cursor:pointer}.switch button.active{background:#fff;color:#2c6544;box-shadow:0 1px 5px #0001}.meal{display:flex;gap:5px;border-bottom:1px solid #edf0ed;margin-bottom:15px;overflow:auto}.meal button{white-space:nowrap;padding:10px 12px}.meal button.active{color:#2c754c;border-bottom:2px solid #4b9b69;border-radius:0}.note{font-size:12px;color:#6e796f;background:#f6f8f5;border-radius:10px;padding:10px 12px;margin-bottom:12px}.note strong{color:#4c7156}.table{width:100%;border-collapse:collapse;font-size:13px}.table th{text-align:left;color:#89938a;font-weight:600;font-size:11px;padding:9px 6px;border-bottom:1px solid #edf0ed}.table td{padding:10px 6px;border-bottom:1px solid #f0f2f0}.table td:last-child,.table th:last-child{text-align:right}.qty{width:70px;border:1px solid #dfe5df;border-radius:7px;padding:6px;text-align:right;font:inherit}.inherited{color:#a1aaa2;background:#f5f6f4;border-color:#e8ebe7}.unit{color:#8b958c}.addrow{display:flex;gap:8px;margin-top:14px}.addrow input{min-width:0;flex:1;border:1px solid #dfe5df;border-radius:9px;padding:10px;font:inherit}.addrow button,.primary{border:0;background:#397b53;color:white;border-radius:9px;padding:10px 14px;font-weight:650;cursor:pointer}.hint{font-size:11px;color:#929b93;margin-top:8px}.totals{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:17px}.total{background:#f6f8f5;border-radius:11px;padding:11px}.total small{display:block;color:#818c82;font-size:11px}.total b{font-size:17px;display:block;margin-top:3px}.side{display:grid;gap:18px;align-content:start}.corridor{display:grid;gap:13px}.metric{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:12px}.track{grid-column:1/-1;height:7px;background:#edf1ed;border-radius:9px;overflow:hidden;position:relative}.fill{height:100%;background:#76a984;border-radius:9px}.range{color:#8a958b}.stats{display:flex;align-items:end;gap:8px;height:110px;margin:16px 2px 6px;border-bottom:1px solid #e9eee9}.barwrap{height:100%;flex:1;display:flex;align-items:end;gap:3px}.bar{width:100%;background:#b6d2bc;border-radius:5px 5px 0 0;min-height:4px}.bar.today{background:#4b9565}.days{display:flex;justify-content:space-between;color:#929b93;font-size:10px}.legend{font-size:11px;color:#7e897f;margin-top:12px}.footer{color:#9aa39b;font-size:11px;margin-top:22px;text-align:center}@media(max-width:760px){.layout{grid-template-columns:1fr}.app{padding:18px 12px}.top{align-items:flex-start}.panel{padding:16px}.totals{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body><main class="app">
+<header class="top"><div><div class="brand">FoodYou <span>daily</span></div><div class="sub">Ernährungstagebuch · Funktionsprototyp</div></div><div class="pill">Beispieldaten · noch kein Import</div></header>
+<div class="layout"><section class="panel">
+<div class="heading"><h2>Tagesplanung</h2><div class="switch" role="group" aria-label="Ansicht"><button id="planBtn" class="active">Planung</button><button id="finalBtn">Final</button></div></div>
+<div class="meal" id="meals"><button class="active" data-meal="Frühstück">Frühstück</button><button data-meal="Mittagessen">Mittagessen</button><button data-meal="Snack">Snack</button><button data-meal="Abendessen">Abendessen</button></div>
+<div class="note" id="modeNote">Du bearbeitest die <strong>Planung</strong>. Sie bleibt unabhängig von der späteren finalen Menge.</div>
+<table class="table"><thead><tr><th>Zutat</th><th>Menge (g)</th><th>kcal</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="addrow"><input id="foodName" placeholder="Weitere Zutat eingeben …"><input id="foodQty" type="number" min="0" placeholder="g" style="max-width:76px"><button id="addBtn">＋ Hinzufügen</button></div>
+<div class="hint" id="addHint">Demo-Zutaten; später wird hier die Suche in deiner Lebensmitteldatenbank eingesetzt.</div>
+<div class="totals"><div class="total"><small>Energie</small><b id="kcalTotal">0 kcal</b></div><div class="total"><small>Protein</small><b id="proteinTotal">0 g</b></div><div class="total"><small>Ballaststoffe</small><b id="fiberTotal">0 g</b></div></div>
+</section>
+<aside class="side">
+<section class="panel"><div class="heading"><h2>Tageskorridore</h2><span class="muted">Ist / Zielbereich</span></div><div class="corridor" id="corridors"></div><div class="hint">Beispielwerte – später aus deinen einstellbaren Min-/Max-Korridoren.</div></section>
+<section class="panel"><div class="heading"><h2>Statistik</h2><span class="muted">letzte 7 Tage</span></div><div style="font-size:12px;color:#7d887e">Tatsächliche Energieaufnahme</div><div class="stats" aria-label="Beispiel-Balkendiagramm"><div class="barwrap"><div class="bar" style="height:63%"></div></div><div class="barwrap"><div class="bar" style="height:72%"></div></div><div class="barwrap"><div class="bar" style="height:55%"></div></div><div class="barwrap"><div class="bar" style="height:81%"></div></div><div class="barwrap"><div class="bar" style="height:68%"></div></div><div class="barwrap"><div class="bar" style="height:76%"></div></div><div class="barwrap"><div class="bar today" style="height:48%"></div></div></div><div class="days"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div><div class="legend">7-Tage-Mittel: <b>1.940 kcal</b> · Demo</div></section>
+</aside></div><div class="footer">Prototyp zur Abstimmung der Bedienung – keine echten Nährwert- oder Statistikdaten.</div>
+</main>
+<script>
+const data={Frühstück:[{name:"Haferflocken",qty:50,kcal:185,protein:6.5,fiber:5},{name:"Sojadrink",qty:200,kcal:66,protein:6.6,fiber:.8},{name:"Banane",qty:100,kcal:89,protein:1.1,fiber:2.6}],Mittagessen:[{name:"Linsen, gekocht",qty:150,kcal:174,protein:13.5,fiber:11.9},{name:"Tomaten",qty:120,kcal:22,protein:1.1,fiber:1.4}],Snack:[{name:"Apfel",qty:150,kcal:78,protein:.4,fiber:3.6}],Abendessen:[{name:"Tofu",qty:180,kcal:261,protein:27,fiber:2.7},{name:"Brokkoli",qty:200,kcal:68,protein:5.6,fiber:5.2}]};
+let meal="Frühstück",mode="plan";
+const clone=o=>JSON.parse(JSON.stringify(o));let finalData=clone(data);
+const $=id=>document.getElementById(id);
+function current(){return mode==="plan"?data:finalData}
+function render(){
+document.querySelectorAll(".meal button").forEach(b=>b.classList.toggle("active",b.dataset.meal===meal));
+$("planBtn").classList.toggle("active",mode==="plan");$("finalBtn").classList.toggle("active",mode==="final");
+$("modeNote").innerHTML=mode==="plan"?"Du bearbeitest die <strong>Planung</strong>. Änderungen hier verändern nicht die finale Menge.":"Graue Mengen wurden aus der Planung übernommen. Du kannst sie anpassen oder weitere Zutaten ergänzen.";
+$("addHint").textContent=mode==="final"?"Zusätzliche Zutaten werden nur zur finalen Menge hinzugefügt.":"Neue Zutaten werden nur zur Planung hinzugefügt.";
+const list=current()[meal];$("rows").innerHTML=list.map((x,i)=>'<tr><td>'+x.name+'</td><td><input class="qty '+(mode==="final"&&i<data[meal].length?"inherited":"")+'" type="number" min="0" value="'+x.qty+'" data-i="'+i+'"></td><td>'+Math.round(x.kcal*x.qty/(x.base||100))+'</td></tr>').join("");
+document.querySelectorAll(".qty").forEach(inp=>inp.addEventListener("change",e=>{const x=current()[meal][+e.target.dataset.i];x.qty=Math.max(0,+e.target.value||0);render()}));
+const sum=list.reduce((a,x)=>{const f=x.qty/(x.base||100);a.kcal+=x.kcal*f;a.p+=x.protein*f;a.f+=x.fiber*f;return a},{kcal:0,p:0,f:0});
+$("kcalTotal").textContent=Math.round(sum.kcal)+" kcal";$("proteinTotal").textContent=sum.p.toFixed(1)+" g";$("fiberTotal").textContent=sum.f.toFixed(1)+" g";
+const totals=Object.values(current()).flat().reduce((a,x)=>{const f=x.qty/(x.base||100);a.kcal+=x.kcal*f;a.p+=x.protein*f;a.f+=x.fiber*f;return a},{kcal:0,p:0,f:0});
+const vals=[["Energie",totals.kcal,1800,2200,"kcal"],["Protein",totals.p,90,120,"g"],["Ballaststoffe",totals.f,30,40,"g"]];
+$("corridors").innerHTML=vals.map(([n,v,min,max,u])=>'<div class="metric"><span>'+n+'</span><span><b>'+Math.round(v)+'</b> <span class="range">/ '+min+'–'+max+' '+u+'</span></span><div class="track"><div class="fill" style="width:'+Math.min(100,v/max*100)+'%"></div></div></div>').join("");
+}
+$("meals").addEventListener("click",e=>{const b=e.target.closest("button[data-meal]");if(b){meal=b.dataset.meal;render()}});
+$("planBtn").onclick=()=>{mode="plan";render()};
+$("finalBtn").onclick=()=>{if(mode!=="final"){finalData=clone(data);mode="final"}render()};
+$("addBtn").onclick=()=>{const name=$("foodName").value.trim(),qty=+$("foodQty").value;if(!name||qty<=0)return;current()[meal].push({name,qty,kcal:100,protein:5,fiber:2,base:100});$("foodName").value="";$("foodQty").value="";render()};
+render();
+</script></body></html>
